@@ -1,0 +1,20 @@
+cat /etc/systemd/system/deployer.service 
+[Unit]
+Description=GitHub Webhook Deployer Service
+After=network.target
+
+[Service]
+Type=simple
+User=pi
+Group=pi
+WorkingDirectory=/home/pi/deploy-script
+Environment="DEPLOY_PORT=8080"
+Environment="WEBHOOK_SECRET="
+ExecStart=/usr/bin/python /home/pi/deploy-script/deployer.py
+StandardOutput=append:/var/log/deployer.log
+StandardError=append:/var/log/deployer.log
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
